@@ -10,6 +10,7 @@
 #include <iostream>
 #include <fstream>
 #include <filesystem>
+// #include <cstdlib>
 
 void SceneUI_MenuBar::Update(Scene* scene) {
     ImGui::BeginMainMenuBar();
@@ -20,6 +21,10 @@ void SceneUI_MenuBar::Update(Scene* scene) {
         if (ImGui::MenuItem("Build Project")) {
             std::cout << "Build" << std::endl;
             GameBuilder::BuildGame();
+           // std::filesystem::path enginePath = std::filesystem::current_path() / "../..";
+           // std::filesystem::current_path(enginePath);
+           // std::system("cmake --preset game");
+           // std::system("cmake --build --preset game");
         }
         ImGui::EndMenu();
     }
