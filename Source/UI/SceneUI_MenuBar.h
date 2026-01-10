@@ -8,4 +8,5 @@ public:
 
 private:
     void SaveScene(Scene* scene);
+    void OpenProject();
 };

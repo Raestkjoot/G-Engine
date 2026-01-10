@@ -31,9 +31,7 @@ void EngineApplication::Run() {
     // TODO: Setup audio
 
     // Setup game
-    _projectPath = std::filesystem::current_path();
-    std::filesystem::path assetsPath = _projectPath / "Assets";
-    std::filesystem::current_path(assetsPath);
+    SetProjectPath(std::filesystem::current_path());
     LoadScene("MainScene.scene");
     // Setup Engine UI
     SceneUI_SceneView sceneView;
@@ -83,4 +81,17 @@ void EngineApplication::Run() {
 
 std::string EngineApplication::GetProjectPath() {
     return _projectPath;
+}
+
+void EngineApplication::SetProjectPath(const std::string& path) {
+    _projectPath = path;
+    std::filesystem::path assetsPath = _projectPath / "Assets";
+
+    if (std::filesystem::exists(assetsPath)) {
+        std::filesystem::current_path(assetsPath);
+        // TODO: open the main scene. (Maybe we open a file instead of a folder,
+        // TODO: that file is then a project file that specifies the main scene.)
+    } else {
+        std::cout << "Assets directory not found in project folder!" << std::endl;
+    }
 }

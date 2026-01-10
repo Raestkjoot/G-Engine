@@ -3,6 +3,7 @@
 #include "Gameplay/Scene.h"
 #include "Gameplay/SceneLoader.h"
 #include "Utils/GameBuilder.h"
+#include "Utils/ServiceLocator.h"
 
 #include <imgui.h>
 #include <nfd.h>
@@ -10,6 +11,8 @@
 #include <iostream>
 #include <fstream>
 #include <filesystem>
+
+#include "Utils/EngineApplication.h"
 // #include <cstdlib>
 
 void SceneUI_MenuBar::Update(Scene* scene) {
@@ -17,6 +20,10 @@ void SceneUI_MenuBar::Update(Scene* scene) {
     if (ImGui::BeginMenu("File")) {
         if (ImGui::MenuItem("Save scene as...")) {
             SaveScene(scene);
+        }
+        if (ImGui::MenuItem("Open Project")) {
+            std::cout << "Open project" << std::endl;
+            OpenProject();
         }
         if (ImGui::MenuItem("Build Project")) {
             std::cout << "Build" << std::endl;
@@ -38,7 +45,7 @@ void SceneUI_MenuBar::Update(Scene* scene) {
 }
 
 void SceneUI_MenuBar::SaveScene(Scene* scene) {
-    nfdu8char_t* outPath;
+    nfdu8char_t* outPath = nullptr;
     nfdu8filteritem_t filters[1] = {{"Scene file", "scene"}};
     nfdsavedialogu8args_t args = {0};
     args.filterList = filters;
@@ -54,6 +61,22 @@ void SceneUI_MenuBar::SaveScene(Scene* scene) {
     }
     else if (result == NFD_CANCEL) {
         std::cout << "Cancelled save." << std::endl;
+    }
+    else {
+        std::cout << "Error: " << NFD_GetError() << std::endl;
+    }
+}
+
+void SceneUI_MenuBar::OpenProject() {
+    nfdu8char_t* outPath = nullptr;
+    nfdresult_t result = NFD_PickFolderN(&outPath, nullptr);
+    if (result == NFD_OKAY) {
+        // set game source dir to outPath
+        dynamic_cast<EngineApplication*>(ServiceLocator::GetApplication())->SetProjectPath(outPath);
+        NFD_FreePathU8(outPath);
+    }
+    else if (result == NFD_CANCEL) {
+        std::cout << "Cancelled open project." << std::endl;
     }
     else {
         std::cout << "Error: " << NFD_GetError() << std::endl;
