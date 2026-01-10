@@ -79,6 +79,9 @@ void EngineApplication::Run() {
     NFD_Quit();
 }
 
+// TODO: Maybe these project functions should be put in a ProjectManager class.
+// TODO: That class could then keep track of all the scenes that are in the project too
+// TODO: Maybe with something like: unordered_map<name, path> _scenes.
 std::string EngineApplication::GetProjectPath() {
     return _projectPath;
 }
