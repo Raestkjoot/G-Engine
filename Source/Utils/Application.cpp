@@ -55,3 +55,11 @@ void Application::Quit() {
 bool Application::IsRunning() {
     return !_window->ShouldClose();
 }
+
+Scene* Application::GetScene() {
+	return _curScene;
+}
+
+Window* Application::GetWindow() {
+	return _window;
+}

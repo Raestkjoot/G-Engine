@@ -12,6 +12,8 @@ public:
     virtual void Run();
     void LoadScene(const std::string& scenePath);
     void Quit();
+	 Scene* GetScene();
+	 Window* GetWindow();
 
 protected:
     bool IsRunning();

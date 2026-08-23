@@ -6,13 +6,7 @@
 #include "Utils/Timer.h"
 #include "Window.h"
 
-#include "UI/ImGUIFrame.h"
-#include "UI/SceneUI_SceneView.h"
-#include "UI/SceneUI_MenuBar.h"
-#include "UI/SceneUI_Hierarchy.h"
-#include "UI/SceneUI_Inspector.h"
-#include "UI/SceneUI_Stats.h"
-#include "UI/SceneUI_Assets.h"
+#include "Editor/EditorUI.h"
 
 #include <glad/glad.h>
 #include <nfd.h>
@@ -25,21 +19,13 @@
 void EngineApplication::Run() {
     std::cout << "Engine running" << std::endl;
 
-    ImGUIFrame imGUIFrame;
-    imGUIFrame.Initialize(*_window);
-
     // TODO: Setup audio
 
     // Setup game
     SetProjectPath(std::filesystem::current_path());
     LoadScene("MainScene.scene");
     // Setup Engine UI
-    SceneUI_SceneView sceneView;
-    SceneUI_MenuBar menuBar;
-    SceneUI_Hierarchy hierarchy;
-    SceneUI_Inspector inspector(&hierarchy);
-    SceneUI_Assets assets;
-    SceneUI_Stats stats;
+	EditorUI editorUI;
 
     Timer updateTimer;
     float delta = updateTimer.Tick();
@@ -52,36 +38,22 @@ void EngineApplication::Run() {
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        // UI
-        imGUIFrame.BeginFrame();
-        //ImGui::ShowDemoWindow();
-        assets.Update();
-        sceneView.Update();
-        menuBar.Update(_curScene);
-        hierarchy.Update(_curScene);
-        inspector.Update(_curScene);
-        stats.AddDeltaTimeSample(delta);
-        stats.Update();
-        imGUIFrame.EndFrame();
-
-        // Game Scene
-        sceneView.BindFrameBuffer();
-        glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
+		  editorUI.RegisterDeltaTime(delta);
+		  editorUI.Begin();
 
         delta = updateTimer.Tick();
         _curScene->Update(delta);
 
-        sceneView.UnbindFrameBuffer();
+		  editorUI.End();
     }
 
-    imGUIFrame.Cleanup();
     NFD_Quit();
 }
 
 // TODO: Maybe these project functions should be put in a ProjectManager class.
 // TODO: That class could then keep track of all the scenes that are in the project too
 // TODO: Maybe with something like: unordered_map<name, path> _scenes.
+// TODO: Make sure the project path is the actual project path (engine vs game vs where the terminal ran it from)
 std::string EngineApplication::GetProjectPath() {
     return _projectPath;
 }

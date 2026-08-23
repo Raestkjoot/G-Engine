@@ -8,7 +8,8 @@ class ProjectBuilder
 public:
 	static void RebuildEngine() {
 		std::cout << "Rebuilding engine." << std::endl;
-		std::filesystem::path enginePath = std::filesystem::current_path()/"..";
+		// TODO: We want a better way to get the source path. This can give the wrong path if we start it from the terminal from another folder (./Build/Hello will start from ., rather than Build)
+		std::filesystem::path enginePath = std::filesystem::current_path()/"../..";
 		std::filesystem::path buildPath = enginePath/"Build";
 		std::string cmakeConfig = "cmake -S " + enginePath.string() + " -B " + buildPath.string() + " -DCMAKE_BUILD_TYPE=Debug";
 		std::string cmakeBuild = "cmake --build " + buildPath.string() + " --config Debug";

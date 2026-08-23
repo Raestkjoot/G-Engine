@@ -2,7 +2,7 @@
 
 #include "Gameplay/Scene.h"
 #include "Gameplay/GameObject.h"
-#include "UI/SceneUI_Hierarchy.h"
+#include "Editor/SceneUI_Hierarchy.h"
 
 #include <imgui.h>
 #include <imgui/misc/cpp/imgui_stdlib.h> // For InputText with std::string
