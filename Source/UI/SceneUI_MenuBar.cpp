@@ -12,6 +12,7 @@
 #include <filesystem>
 
 #include "Utils/EngineApplication.h"
+#include "Utils/ProjectBuilder.h"
 // #include <cstdlib>
 
 void SceneUI_MenuBar::Update(Scene* scene) {
@@ -24,13 +25,16 @@ void SceneUI_MenuBar::Update(Scene* scene) {
             std::cout << "Open project" << std::endl;
             OpenProject();
         }
-        if (ImGui::MenuItem("Build Project")) {
-            std::cout << "Build" << std::endl;
+        if (ImGui::MenuItem("Rebuild Engine")) {
+			  ProjectBuilder::RebuildEngine();
            // std::filesystem::path enginePath = std::filesystem::current_path() / "../..";
            // std::filesystem::current_path(enginePath);
            // std::system("cmake --preset game");
            // std::system("cmake --build --preset game");
         }
+		  if (ImGui::MenuItem("Export Game")) {
+			  ProjectBuilder::ExportGame();
+		  }
         ImGui::EndMenu();
     }
     if (ImGui::BeginMenu("GameObject")) {

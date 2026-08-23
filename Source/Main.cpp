@@ -4,13 +4,13 @@
 #include <iostream>
 
 int main() {
-    #ifdef ENGINE_BUILD
+ #ifdef BUILD_DEBUG
     EngineApplication engine;
     engine.Run();
-    #endif
+ #endif
 
-    #ifdef GAME_BUILD
+ #ifdef BUILD_RELEASE
     Application game;
     game.Run();
-    #endif
+ #endif
 }
