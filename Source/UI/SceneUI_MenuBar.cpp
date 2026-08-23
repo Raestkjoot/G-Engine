@@ -2,7 +2,6 @@
 
 #include "Gameplay/Scene.h"
 #include "Gameplay/SceneLoader.h"
-#include "Utils/GameBuilder.h"
 #include "Utils/ServiceLocator.h"
 
 #include <imgui.h>
@@ -27,7 +26,6 @@ void SceneUI_MenuBar::Update(Scene* scene) {
         }
         if (ImGui::MenuItem("Build Project")) {
             std::cout << "Build" << std::endl;
-            GameBuilder::BuildGame();
            // std::filesystem::path enginePath = std::filesystem::current_path() / "../..";
            // std::filesystem::current_path(enginePath);
            // std::system("cmake --preset game");
