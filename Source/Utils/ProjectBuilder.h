@@ -35,6 +35,33 @@ private:
 		std::cout << "Done" << std::endl;
 	}
 
+	static void ExecuteCommand(std::vector<std::string>& args) {
+		pid_t pid = fork();
+		if (pid == -1) {
+			std::cout << "EXECUTE_POSIX: Forking failed." << std::endl;
+			return;
+		}
+
+		if (pid == 0) {
+			std::vector<char*> argv;
+			for (auto& s : args) {
+				argv.push_back(s.data());
+			}
+			argv.push_back(nullptr);
+
+			execvp(argv[0], argv.data());
+			std::cout << "EXECUTE_POSIX: Execvp failed." << std::endl;
+			return;
+		}
+
+		int status = 0;
+		waitpid(pid, &status, 0);
+		if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+			std::cout << "EXECUTE_POSIX: Command failed." << std::endl;
+			return;
+		}
+	}
+
 	static void RebuildEngine_POSIX() {
 		std::cout << "Rebuild with POSIX" << std::endl;
 
@@ -43,64 +70,25 @@ private:
 
 		// CONFIGURE
 		{
-			const char* argv[] = {
+			std::vector<std::string> args = {
 				"cmake",
-				"-S", enginePath.c_str(),
-				"-B", buildPath.c_str(),
+				"-S", enginePath,
+				"-B", buildPath,
 				"-DCMAKE_BUILD_TYPE=Debug",
-				nullptr
 			};
 
-			pid_t pid = fork();
+			ExecuteCommand(args);
+		}
 
-			if (pid == -1) {
-				std::cout << "REBUILD_ENGINE_POSIX: Fork failed in configuration step." << std::endl;
-			}
+		// BUILD
+		{
+			std::vector<std::string> args = {
+				"cmake",
+				"--build", buildPath,
+				"--config", "Debug",
+			};
 
-			if (pid == 0) {
-				execvp(*argv, const_cast<char* const*>(argv));
-				std::cout << "REBUILD_ENGINE_POSIX: Execvp failed in configuration step." << std::endl;
-				return;
-			}
-
-			int status = 0;
-			waitpid(pid, &status, 0);
-
-			if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
-				std::cout << "REBUILD_ENGINE_POSIX: cmake configuration failed." << std::endl;
-				return;
-			}
-
-			// BUILD
-			{
-				const char* argv[] = {
-					"cmake",
-					"--build", buildPath.c_str(),
-					"--config", "Debug",
-					nullptr
-				};
-
-				pid_t pid = fork();
-
-				if (pid == -1) {
-					std::cout << "REBUILD_ENGINE_POSIX: Fork failed in build step." << std::endl;
-					return;
-				}
-
-				if (pid == 0) {
-					execvp(*argv, const_cast<char* const*>(argv));
-					std::cout << "REBUILD_ENGINE_POSIX: Execvp failed in build step." << std::endl;
-					return;
-				}
-
-				int status = 0;
-				waitpid(pid, &status, 0);
-
-				if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
-					std::cout << "REBUILD_ENGINE_POSIX: cmake build failed." << std::endl;
-					return;
-				}
-			}
+			ExecuteCommand(args);
 
 			std::cout << "Build SUCCEEDED." << std::endl;
 		}
