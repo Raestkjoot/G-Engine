@@ -4,6 +4,7 @@
 #include <iostream>
 
 #include "Shader.h"
+#include "Mesh.h"
 
 int main()
 {
@@ -14,25 +15,14 @@ int main()
    shader.Load(Shader::Type::FragmentShader, "Assets/Shaders/basic.frag");
    shader.Build();
 
-   // TRIANGLE
-   float vertices[] =
+   std::vector<float> verts =
    {
       -0.5f, -0.5f, 0.0f,
       0.5f, -0.5f, 0.0f,
       0.0f, 0.5f, 0.0f
    };
 
-   unsigned int vbo;
-   glGenBuffers(1, &vbo);
-   glBindBuffer(GL_ARRAY_BUFFER, vbo);
-   glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-
-   unsigned int vao;
-   glGenVertexArrays(1, &vao);
-   glBindVertexArray(vao);
-   glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-   glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-   glEnableVertexAttribArray(0);
+   Mesh triangle(verts, {3});
 
    // ___UPDATE___
    while (!window->ShouldClose())
@@ -43,8 +33,6 @@ int main()
       glClear(GL_COLOR_BUFFER_BIT);
 
       shader.Use();
-      glBindVertexArray(vao);
-
-      glDrawArrays(GL_TRIANGLES, 0, 3);
+      triangle.Draw();
    }
 }
