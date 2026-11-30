@@ -11,3 +11,9 @@ file(GLOB_RECURSE Source "Source/*.cpp" "Source/*.h")
 add_executable(Engine "Source/Main.cpp" ${Source})
 
 target_link_libraries(${PROJECT_NAME} PUBLIC Dependencies)
+
+add_custom_command(TARGET Engine POST_BUILD
+   COMMAND ${CMAKE_COMMAND} -E copy_directory
+      ${CMAKE_SOURCE_DIR}/Assets
+      $<TARGET_FILE_DIR:Engine>/Assets
+)
