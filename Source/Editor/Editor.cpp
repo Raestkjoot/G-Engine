@@ -5,6 +5,7 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
+#include <iostream>
 
 Editor::Editor(Window* window)
 {
@@ -13,7 +14,6 @@ Editor::Editor(Window* window)
    ImGui::CreateContext();
    ImGuiIO& io = ImGui::GetIO();
    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-   io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;
    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
    ImGui_ImplGlfw_InitForOpenGL(window->GetInternalWindow(), true);
@@ -26,8 +26,33 @@ void Editor::Update()
       ImGui_ImplOpenGL3_NewFrame();
       ImGui_ImplGlfw_NewFrame();
       ImGui::NewFrame();
-      ImGui::ShowDemoWindow();
 
+      // Update editor
+      MainMenuBar();
+      // ImGuiDemo();
+
+      // Render ImGui
       ImGui::Render();
       ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+
+void Editor::MainMenuBar()
+{
+   ImGui::BeginMainMenuBar();
+   if (ImGui::BeginMenu("File"))
+   {
+      if (ImGui::MenuItem("Save scene as..."))
+      {
+         std::cout << "Save scene as triggered" << std::endl;
+      }
+
+      ImGui::EndMenu();
+   }
+
+   ImGui::EndMainMenuBar();
+}
+
+void Editor::ImGuiDemo()
+{
+      ImGui::ShowDemoWindow();
 }

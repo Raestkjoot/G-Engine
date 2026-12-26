@@ -10,4 +10,6 @@ public:
    void Update();
 
 private:
+   void MainMenuBar();
+   void ImGuiDemo();
 };
