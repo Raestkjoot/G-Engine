@@ -10,6 +10,7 @@ add_subdirectory(Dependencies)
 file(GLOB_RECURSE Source "Source/*.cpp" "Source/*.h")
 add_executable(Engine "Source/Main.cpp" ${Source})
 
+target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/Source)
 target_link_libraries(${PROJECT_NAME} PUBLIC Dependencies)
 
 add_custom_command(TARGET Engine POST_BUILD
