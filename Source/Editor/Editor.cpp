@@ -1,6 +1,7 @@
 #include "Editor.h"
 
 #include "Window.h"
+#include "Framebuffer.h"
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -18,22 +19,56 @@ Editor::Editor(Window* window)
 
    ImGui_ImplGlfw_InitForOpenGL(window->GetInternalWindow(), true);
    ImGui_ImplOpenGL3_Init();
+
+   _sceneFbo = new Framebuffer(0, 0);
 }
 
-void Editor::Update()
+void Editor::BeginFrame()
 {
       // ImGui new frame
       ImGui_ImplOpenGL3_NewFrame();
       ImGui_ImplGlfw_NewFrame();
       ImGui::NewFrame();
+      ImGui::DockSpaceOverViewport();
 
-      // Update editor
-      MainMenuBar();
-      // ImGuiDemo();
+      SceneBeginFrame();
+}
 
-      // Render ImGui
-      ImGui::Render();
-      ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+void Editor::EndFrame()
+{
+   SceneEndFrame();
+   MainMenuBar();
+
+   // ImGuiDemo();
+
+   // Render ImGui
+   ImGui::Render();
+   ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+
+void Editor::SceneBeginFrame()
+{
+   if (ImGui::Begin("Scene"))
+   {
+      ImVec2 avail = ImGui::GetContentRegionAvail();
+      _sceneFbo->Resize((int)avail.x, (int)avail.y);
+
+      ImGui::Image(
+         (ImTextureID)_sceneFbo->GetFrameTexture(),
+         avail,
+         ImVec2(0, 1),
+         ImVec2(1, 0)
+      );
+   }
+
+   ImGui::End();
+
+   _sceneFbo->Bind();
+}
+
+void Editor::SceneEndFrame()
+{
+   _sceneFbo->Unbind();
 }
 
 void Editor::MainMenuBar()

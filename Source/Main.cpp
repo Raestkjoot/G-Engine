@@ -32,13 +32,16 @@ int main()
    while (!window->ShouldClose())
    {
       window->Update();
+      glClearColor(0.0f, 0.1f, 0.1f, 1.0f);
+      glClear(GL_COLOR_BUFFER_BIT);
+
+      editor.BeginFrame();
 
       glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
       glClear(GL_COLOR_BUFFER_BIT);
-
       shader.Use();
       triangle.Draw();
 
-      editor.Update();
+      editor.EndFrame();
    }
 }
