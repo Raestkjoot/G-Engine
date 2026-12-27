@@ -20,7 +20,7 @@ Editor::Editor(Window* window)
    ImGui_ImplGlfw_InitForOpenGL(window->GetInternalWindow(), true);
    ImGui_ImplOpenGL3_Init();
 
-   _sceneFbo = new Framebuffer(0, 0);
+   _sceneFbo = new Framebuffer(360, 480);
 }
 
 void Editor::BeginFrame()
