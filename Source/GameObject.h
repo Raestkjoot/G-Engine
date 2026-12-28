@@ -5,13 +5,21 @@
 class GameObject
 {
 public:
-   GameObject();
-   GameObject(std::string name);
+   GameObject(std::string name = "GameObject");
 
    std::string GetName() const;
-   unsigned int GetID() const;
+   unsigned int GetId() const;
 
 private:
+   static unsigned int NextId()
+   {
+      static unsigned int counter = 1;
+      return counter++;
+   }
+
    std::string _name;
-   unsigned int _id;
+   // TODO: Currently id is just a static counter. In the future we probably want to assign
+   // some bits to versioning and make sure it works with assets and between startups (since
+   // currently the counter is assigned 1 on startup)
+   const unsigned int _id;
 };
