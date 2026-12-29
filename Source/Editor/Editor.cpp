@@ -42,37 +42,13 @@ void Editor::EndFrame()
 {
    SceneEndFrame();
    MainMenuBar();
+   Hierarchy();
 
    // ImGuiDemo();
 
    // Render ImGui
    ImGui::Render();
    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-}
-
-void Editor::SceneBeginFrame()
-{
-   if (ImGui::Begin("Scene"))
-   {
-      ImVec2 avail = ImGui::GetContentRegionAvail();
-      _sceneFbo->Resize((int)avail.x, (int)avail.y);
-
-      ImGui::Image(
-         (ImTextureID)_sceneFbo->GetFrameTexture(),
-         avail,
-         ImVec2(0, 1),
-         ImVec2(1, 0)
-      );
-   }
-
-   ImGui::End();
-
-   _sceneFbo->Bind();
-}
-
-void Editor::SceneEndFrame()
-{
-   _sceneFbo->Unbind();
 }
 
 void Editor::MainMenuBar()
@@ -99,6 +75,51 @@ void Editor::MainMenuBar()
    }
 
    ImGui::EndMainMenuBar();
+}
+
+void Editor::Hierarchy()
+{
+   if (ImGui::Begin("Hierarchy"))
+   {
+      auto& gameObjects = _application->GetScene()->GetAllGameObjects();
+
+      for (int i = 0; i < gameObjects.size(); ++i)
+      {
+         ImGui::PushID(i);
+         if (ImGui::Selectable(gameObjects[i].GetName().c_str(), _selectedEntity == gameObjects[i].GetId()))
+         {
+            _selectedEntity = gameObjects[i].GetId();
+         }
+         ImGui::PopID();
+      }
+
+      ImGui::End();
+   }
+}
+
+void Editor::SceneBeginFrame()
+{
+   if (ImGui::Begin("Scene"))
+   {
+      ImVec2 avail = ImGui::GetContentRegionAvail();
+      _sceneFbo->Resize((int)avail.x, (int)avail.y);
+
+      ImGui::Image(
+         (ImTextureID)_sceneFbo->GetFrameTexture(),
+         avail,
+         ImVec2(0, 1),
+         ImVec2(1, 0)
+      );
+   }
+
+   ImGui::End();
+
+   _sceneFbo->Bind();
+}
+
+void Editor::SceneEndFrame()
+{
+   _sceneFbo->Unbind();
 }
 
 void Editor::ImGuiDemo()

@@ -12,7 +12,7 @@ public:
    void Update(float delta);
    
    GameObject* CreateGameObject(const std::string& name = "GameObject");
-   std::vector<GameObject> GetAllGameObjects() const;
+   std::vector<GameObject>& GetAllGameObjects();
 
 private:
    std::vector<GameObject> _gameObjects;

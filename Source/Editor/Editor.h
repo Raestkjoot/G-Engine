@@ -14,6 +14,7 @@ public:
 
 private:
    void MainMenuBar();
+   void Hierarchy();
    void SceneBeginFrame();
    void SceneEndFrame();
    void ImGuiDemo();
