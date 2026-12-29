@@ -7,6 +7,7 @@
 #include "Shader.h"
 #include "Mesh.h"
 #include "Editor/Editor.h"
+#include "Scene.h"
 
 int main()
 {
@@ -18,6 +19,10 @@ int main()
    shader.Build();
 
    Editor editor(window);
+
+   Scene scene;
+   scene.CreateGameObject();
+   std::cout << "scene game object : " << scene.GetAllGameObjects()[0].GetName() << std::endl;
 
    std::vector<float> verts =
    {

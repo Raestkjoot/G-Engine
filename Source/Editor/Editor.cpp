@@ -2,6 +2,7 @@
 
 #include "Window.h"
 #include "Framebuffer.h"
+#include "GameObject.h"
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -79,6 +80,16 @@ void Editor::MainMenuBar()
       if (ImGui::MenuItem("Save scene as..."))
       {
          std::cout << "Save scene as triggered" << std::endl;
+      }
+
+      ImGui::EndMenu();
+   }
+   if (ImGui::BeginMenu("GameObject"))
+   {
+      if (ImGui::MenuItem("Create New GameObject"))
+      {
+         GameObject gameObject;
+         std::cout << "new game object " << gameObject.GetId() << std::endl;
       }
 
       ImGui::EndMenu();
