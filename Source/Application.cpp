@@ -22,10 +22,7 @@ void Application::Run()
    shader.Load(Shader::Type::FragmentShader, "Assets/Shaders/basic.frag");
    shader.Build();
 
-   Editor editor(_window);
-
-   _scene->CreateGameObject();
-   std::cout << "scene game object : " << _scene->GetAllGameObjects()[0].GetName() << std::endl;
+   Editor editor(_window, this);
 
    std::vector<float> verts =
    {
@@ -52,4 +49,9 @@ void Application::Run()
 
       editor.EndFrame();
    }
+}
+
+Scene* Application::GetScene() const
+{
+   return _scene;
 }

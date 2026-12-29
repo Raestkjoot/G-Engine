@@ -9,6 +9,7 @@ public:
    Application();
 
    void Run();
+   Scene* GetScene() const;
 
 private:
    Window* _window = nullptr;

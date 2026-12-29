@@ -1,6 +1,8 @@
 #include "Editor.h"
 
+#include "Application.h"
 #include "Window.h"
+#include "Scene.h"
 #include "Framebuffer.h"
 #include "GameObject.h"
 
@@ -9,7 +11,8 @@
 #include <imgui_impl_opengl3.h>
 #include <iostream>
 
-Editor::Editor(Window* window)
+Editor::Editor(Window* window, Application* application)
+   : _application(application)
 {
    // Setup Dear ImGui
    IMGUI_CHECKVERSION();
@@ -88,8 +91,8 @@ void Editor::MainMenuBar()
    {
       if (ImGui::MenuItem("Create New GameObject"))
       {
-         GameObject gameObject;
-         std::cout << "new game object " << gameObject.GetId() << std::endl;
+         GameObject* go = _application->GetScene()->CreateGameObject();
+         std::cout << "Created new game object: " << go->GetName() << " - " << go->GetId() << std::endl;
       }
 
       ImGui::EndMenu();
