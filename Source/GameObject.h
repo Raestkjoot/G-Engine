@@ -6,12 +6,25 @@
 class GameObject
 {
 public:
-   GameObject(std::string name = "GameObject");
+   static GameObject* CreateGameObject(GameObject* parent = nullptr)
+   {
+   }
+
+   GameObject* CreateGameObject();
+
+   void Start();
+   void Update(float delta);
 
    std::string GetName() const;
    unsigned int GetId() const;
+   GameObject* GetRoot() const;
+   GameObject* GetParent() const;
+   void Unparent();
+   void SetParent(GameObject* parent);
 
 private:
+   GameObject(GameObject* parent, std::string name = "GameObject");
+
    static unsigned int NextId()
    {
       static unsigned int counter = 1;
