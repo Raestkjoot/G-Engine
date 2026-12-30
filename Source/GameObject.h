@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
 class GameObject
 {
@@ -22,4 +23,7 @@ private:
    // some bits to versioning and make sure it works with assets and between startups (since
    // currently the counter is assigned 1 on startup)
    const unsigned int _id;
+
+   GameObject* _parent;
+   std::vector<GameObject*> _children;
 };

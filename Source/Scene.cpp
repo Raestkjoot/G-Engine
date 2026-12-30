@@ -2,10 +2,12 @@
 
 void Scene::Start()
 {
+   // TODO: Iterate over gameObjects and call Start on them
 }
 
 void Scene::Update(float delta)
 {
+   // TODO: Iterate over gameObjects and update them
 }
 
 GameObject* Scene::CreateGameObject(const std::string& name)
