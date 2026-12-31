@@ -1,5 +1,4 @@
 #include "GameObject.h"
-#include <iostream>
 
 GameObject::GameObject(std::string name)
    : _id(NextId()), _name(name)
@@ -13,6 +12,11 @@ std::string GameObject::GetName() const
 unsigned int GameObject::GetId() const
 {
    return _id;
+}
+
+GameObject* GameObject::GetParent() const
+{
+   return _parent;
 }
 
 void GameObject::SetParent(GameObject* parent)
@@ -30,4 +34,9 @@ void GameObject::SetParent(GameObject* parent)
    }
 
    _parent = parent;
+}
+
+std::vector<GameObject*> GameObject::GetChildren() const
+{
+   return _children;
 }

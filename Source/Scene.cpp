@@ -1,5 +1,10 @@
 #include "Scene.h"
 
+Scene::Scene()
+{
+   _gameObjects.reserve(100);
+}
+
 void Scene::Start()
 {
    // TODO: Iterate over gameObjects and call Start on them

@@ -83,6 +83,15 @@ void Editor::Hierarchy()
    {
       auto& gameObjects = _application->GetScene()->GetAllGameObjects();
 
+      for (auto& go : gameObjects)
+      {
+         if (go.GetParent() == nullptr)
+         {
+            DisplayHierarchyTreeRecursive(&go);
+         }
+      }
+
+      /*
       for (int i = 0; i < gameObjects.size(); ++i)
       {
          ImGui::PushID(i);
@@ -92,9 +101,24 @@ void Editor::Hierarchy()
          }
          ImGui::PopID();
       }
+      */
 
       ImGui::End();
    }
+}
+
+void Editor::DisplayHierarchyTreeRecursive(GameObject* go)
+{
+   ImGui::PushID(go);
+   if (ImGui::TreeNode(go->GetName().c_str()))
+   {
+      for (const auto child : go->GetChildren())
+      {
+            DisplayHierarchyTreeRecursive(child);
+      }
+      ImGui::TreePop();
+   }
+   ImGui::PopID();
 }
 
 void Editor::SceneBeginFrame()

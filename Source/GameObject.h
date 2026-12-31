@@ -10,7 +10,9 @@ public:
 
    std::string GetName() const;
    unsigned int GetId() const;
+   GameObject* GetParent() const;
    void SetParent(GameObject* parent);
+   std::vector<GameObject*> GetChildren() const;
 
 private:
    static unsigned int NextId()

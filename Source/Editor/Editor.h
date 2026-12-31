@@ -3,6 +3,7 @@
 class Window;
 class Framebuffer;
 class Application;
+class GameObject;
 
 class Editor
 {
@@ -18,6 +19,8 @@ private:
    void SceneBeginFrame();
    void SceneEndFrame();
    void ImGuiDemo();
+
+   void DisplayHierarchyTreeRecursive(GameObject* go);
 
    Application* _application = nullptr;
    Framebuffer* _sceneFbo = nullptr;

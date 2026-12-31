@@ -8,9 +8,11 @@
 class Scene
 {
 public:
+   Scene();
+
    void Start();
    void Update(float delta);
-   
+
    GameObject* CreateGameObject(const std::string& name = "GameObject");
    std::vector<GameObject>& GetAllGameObjects();
 
