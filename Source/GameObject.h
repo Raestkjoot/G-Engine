@@ -10,6 +10,7 @@ public:
 
    std::string GetName() const;
    unsigned int GetId() const;
+   void SetParent(GameObject* parent);
 
 private:
    static unsigned int NextId()
@@ -24,6 +25,6 @@ private:
    // currently the counter is assigned 1 on startup)
    const unsigned int _id;
 
-   GameObject* _parent;
+   GameObject* _parent = nullptr;
    std::vector<GameObject*> _children;
 };

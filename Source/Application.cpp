@@ -33,6 +33,12 @@ void Application::Run()
 
    Mesh triangle(verts, {3});
 
+   // Testing gameobject hierarchy
+   auto go1 = _scene->CreateGameObject("GameObject 1");
+   auto go2 = _scene->CreateGameObject("GameObject 2");
+   auto go3 = _scene->CreateGameObject("GameObject 3");
+   go2->SetParent(go3);
+
    // ___UPDATE___
    while (!_window->ShouldClose())
    {
